@@ -1,0 +1,37 @@
+# Elastic Agent Upgrade Disk Space Test Configuration Example
+# Copy this file to config.yaml and update with your actual values
+
+# Agent artifact settings
+agent:
+  # Path to the elastic agent artifact file (.tar.gz or .zip)
+  # Download from: https://www.elastic.co/downloads/elastic-agent
+  artifact_path: "/path/to/elastic-agent-8.15.0-linux-x86_64.tar.gz"
+  
+  # Target version to upgrade to (should be different from artifact version)
+  target_version: "8.16.0"
+
+# Fleet enrollment settings
+fleet:
+  # Fleet server URL (include protocol and port)
+  url: "https://your-fleet-server:8220"
+  
+  # Enrollment token from Fleet UI
+  # Generate in Kibana: Fleet → Agent policies → [Your Policy] → Enroll agents
+  enrollment_token: "your-enrollment-token-here"
+
+# Test settings (optional - defaults will be used if not specified)
+test:
+  # Working directory for test files (will be created if it doesn't exist)
+  work_dir: "/tmp/agent-upgrade-test"
+  
+  # Target free space to leave on disk (in MB)
+  # Set lower values to test with less available space
+  target_free_space_mb: 200
+  
+  # Chunk size for filling disk space (in MB)
+  # Larger chunks fill faster, smaller chunks are more precise
+  fill_chunk_size_mb: 10
+  
+  # Timeout for waiting for agent to start (in seconds)
+  # Increase for slow systems or networks
+  agent_start_timeout_seconds: 120 

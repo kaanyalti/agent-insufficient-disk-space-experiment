@@ -1,0 +1,5 @@
+bin
+.build_number
+config.yaml
+.vscode/
+
